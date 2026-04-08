@@ -1,0 +1,359 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{font-family:var(--font-sans);direction:rtl;max-width:680px;margin:0 auto;padding:1.25rem 1rem}
+h1{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+h2{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.hidden{display:none!important}
+.welcome-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;text-align:center;margin-bottom:1rem}
+.school-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:4px}
+.game-title{font-size:26px;font-weight:500;margin:6px 0 2px;color:#534AB7}
+.lesson-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+.kw-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem}
+.kw{font-family:var(--font-mono);font-size:13px;padding:3px 12px;border-radius:99px;font-weight:500}
+.kw-if{background:#EEEDFE;color:#3C3489}
+.kw-elif{background:#E1F5EE;color:#085041}
+.kw-else{background:#FAECE7;color:#712B13}
+.road{display:flex;align-items:center;justify-content:center;gap:6px;margin:1.25rem 0}
+.road-step{display:flex;flex-direction:column;align-items:center;gap:4px}
+.road-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.road-name{font-size:11px;color:var(--color-text-secondary)}
+.road-arrow{font-size:16px;color:var(--color-text-secondary);margin-bottom:14px}
+.input-group{margin-bottom:14px;text-align:right}
+.input-group label{display:block;font-size:13px;color:var(--color-text-secondary);margin-bottom:5px}
+.input-group input{width:100%;padding:9px 12px;font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md)}
+.big-btn{display:block;width:100%;padding:11px;background:#534AB7;border:none;border-radius:var(--border-radius-md);color:#fff;font-size:15px;font-weight:500;cursor:pointer;font-family:var(--font-sans);margin-top:1rem}
+.big-btn:hover{background:#3C3489}
+.big-btn:disabled{background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:default}
+.prog-bar{height:5px;background:var(--color-background-secondary);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog-fill{height:100%;border-radius:99px;transition:width .4s}
+.fill-beginner{background:#534AB7}
+.fill-mid{background:#1D9E75}
+.fill-expert{background:#D85A30}
+.q-meta{font-size:13px;color:var(--color-text-secondary)}
+.timer-badge{font-size:13px;font-family:var(--font-mono);background:var(--color-background-secondary);padding:3px 10px;border-radius:99px;color:var(--color-text-primary)}
+.lvl-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)}
+.qcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.qtype-badge{font-size:11px;padding:2px 8px;border-radius:99px;margin-bottom:10px;display:inline-block}
+.badge-mc{background:#E6F1FB;color:#0C447C}
+.badge-drag{background:#FAEEDA;color:#633806}
+.qtext{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem;line-height:1.6}
+.code{background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:10px 14px;font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary);margin-bottom:1rem;direction:ltr;text-align:left;white-space:pre;overflow-x:auto}
+.opts{display:flex;flex-direction:column;gap:8px}
+.obtn{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:14px;color:var(--color-text-primary);cursor:pointer;text-align:right;font-family:var(--font-sans);transition:background .15s;line-height:1.5}
+.obtn:hover:not(:disabled){background:var(--color-background-secondary)}
+.obtn.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.obtn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.obtn:disabled{cursor:default}
+.drag-zone{min-height:48px;background:var(--color-background-secondary);border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.drag-zone.over{border-color:#534AB7}
+.drag-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.drag-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary);cursor:grab;user-select:none}
+.drag-item.placed{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.drag-check-btn{padding:8px 20px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-sans);color:var(--color-text-primary)}
+.drag-check-btn:hover{background:var(--color-background-secondary)}
+.fb{font-size:13px;padding:8px 12px;border-radius:var(--border-radius-md);margin-top:10px;line-height:1.6}
+.fb.ok{background:#EAF3DE;color:#27500A}
+.fb.no{background:#FCEBEB;color:#791F1F}
+.flash-ok{animation:fok .5s}
+.flash-no{animation:fno .5s}
+@keyframes fok{0%,100%{background:var(--color-background-primary)}50%{background:#EAF3DE}}
+@keyframes fno{0%,100%{background:var(--color-background-primary)}50%{background:#FCEBEB}}
+.nxt-btn{display:block;width:100%;padding:10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.nxt-btn:hover{background:var(--color-background-secondary)}
+.summary-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;text-align:center;margin-bottom:1rem}
+.score-big{font-size:52px;font-weight:500;color:#534AB7;line-height:1}
+.next-lvl-banner{padding:14px;border-radius:var(--border-radius-lg);margin-bottom:1rem;text-align:center;border:0.5px solid var(--color-border-tertiary)}
+.cert{background:var(--color-background-primary);border:2px solid #534AB7;border-radius:var(--border-radius-lg);padding:2rem;text-align:center;margin-top:1rem}
+.cert-badge{display:inline-block;margin-top:12px;padding:6px 20px;border-radius:99px;font-size:13px;font-weight:500}
+.badge-pass{background:#EAF3DE;color:#27500A}
+.badge-fail{background:#FCEBEB;color:#791F1F}
+.print-btn{margin-top:1rem;padding:9px 24px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;cursor:pointer;font-family:var(--font-sans);color:var(--color-text-primary);display:block;width:100%}
+.print-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<div id="app">
+
+<!-- SCREEN 1: Welcome -->
+<div id="scWelcome">
+  <div class="welcome-card">
+    <p class="school-label">مدرسة جدحفص الثانوية للبنات</p>
+    <h1 class="game-title">الجملة الشرطية متعددة الشروط</h1>
+    <p class="lesson-label">الدرس 4 — نموذج 3</p>
+    <div class="kw-row">
+      <span class="kw kw-if">if</span>
+      <span class="kw kw-elif">elif</span>
+      <span class="kw kw-else">else</span>
+    </div>
+    <div class="road">
+      <div class="road-step"><div class="road-icon">🌱</div><div class="road-name">مبتدئ</div></div>
+      <div class="road-arrow">←</div>
+      <div class="road-step"><div class="road-icon">💻</div><div class="road-name">مبرمج</div></div>
+      <div class="road-arrow">←</div>
+      <div class="road-step"><div class="road-icon">🏆</div><div class="road-name">خبير</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">ستبدئين من المستوى المبتدئ وتنتقلين تلقائياً للأصعب</p>
+    <div class="input-group"><label>اسم الطالبة</label><input id="inName" type="text" placeholder="اكتبي اسمك هنا..." /></div>
+    <div class="input-group"><label>الصف</label><input id="inClass" type="text" placeholder="مثال: الحادي عشر أ" /></div>
+    <button class="big-btn" id="startBtn" disabled onclick="startGame()">ابدأ اللعبة من المستوى المبتدئ 🌱</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: Quiz -->
+<div id="scQuiz" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div class="lvl-header" id="lvlHeader" style="flex:1;margin-bottom:0;margin-left:10px"></div>
+    <span class="timer-badge" id="timerEl">00:00</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+    <span class="q-meta" id="qNumEl">السؤال 1 من 5</span>
+    <span class="q-meta" id="scoreEl">النقاط: 0</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  <div class="qcard" id="qCardEl">
+    <div id="qTypeBadge"></div>
+    <p class="qtext" id="qTextEl"></p>
+    <pre class="code hidden" id="qCodeEl"></pre>
+    <div id="qBodyEl"></div>
+    <div class="fb hidden" id="fbEl"></div>
+  </div>
+  <button class="nxt-btn hidden" id="nxtBtn" onclick="nextQ()">السؤال التالي ←</button>
+</div>
+
+<!-- SCREEN 3: Level Summary -->
+<div id="scSummary" class="hidden">
+  <div class="summary-card">
+    <p id="sumTitle" style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px"></p>
+    <div class="score-big" id="sumScore"></div>
+    <p style="font-size:14px;color:var(--color-text-secondary);margin-top:4px">من 5 أسئلة</p>
+    <p id="sumMsg" style="font-size:14px;color:var(--color-text-secondary);margin:1rem 0;line-height:1.7"></p>
+  </div>
+  <div class="next-lvl-banner" id="nextLvlBanner"></div>
+  <button class="big-btn" id="sumBtn" onclick="nextLevel()"></button>
+</div>
+
+<!-- SCREEN 4: Final -->
+<div id="scFinal" class="hidden">
+  <div class="summary-card">
+    <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">النتيجة النهائية 🏁</p>
+    <div class="score-big" id="finalScore"></div>
+    <p style="font-size:14px;color:var(--color-text-secondary);margin-top:4px">من 15 سؤالاً</p>
+    <p id="finalMsg" style="font-size:14px;color:var(--color-text-secondary);margin:1rem 0;line-height:1.7"></p>
+    <p style="font-size:13px;color:var(--color-text-secondary)" id="timeSpent"></p>
+  </div>
+  <div class="cert" id="certEl">
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:4px">مدرسة جدحفص الثانوية للبنات</p>
+    <p style="font-size:18px;font-weight:500;color:#534AB7;margin-bottom:1rem">شهادة مشاركة</p>
+    <p style="font-size:22px;font-weight:500;color:var(--color-text-primary);margin:6px 0" id="certName"></p>
+    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.8" id="certDetail"></p>
+    <span class="cert-badge" id="certBadge"></span>
+  </div>
+  <button class="print-btn" onclick="printCert()">طباعة الشهادة</button>
+  <button class="big-btn" style="margin-top:8px" onclick="restart()">إعادة اللعبة من البداية</button>
+</div>
+
+</div>
+
+<script>
+const LEVELS=[
+  {name:'مبتدئ',icon:'🌱',color:'#534AB7',fillClass:'fill-beginner',bg:'#EEEDFE',fg:'#3C3489'},
+  {name:'مبرمج',icon:'💻',color:'#1D9E75',fillClass:'fill-mid',bg:'#E1F5EE',fg:'#085041'},
+  {name:'خبير', icon:'🏆',color:'#D85A30',fillClass:'fill-expert',bg:'#FAECE7',fg:'#712B13'}
+];
+
+const ALL_QS=[
+  {level:0,type:'mc',text:'ما الكلمة المحجوزة التي تبدأ بها الجملة الشرطية في بايثون؟',code:null,opts:['start','if','begin','when'],ok:1,exp:'تبدأ الجملة الشرطية دائماً بالكلمة if تليها الشرط ثم نقطتان.'},
+  {level:0,type:'mc',text:'ما وظيفة كتلة else في الجملة الشرطية؟',code:null,opts:['تنفيذ الكود إذا كان الشرط صحيحاً','تنفيذ الكود إذا كانت جميع الشروط خاطئة','تكرار الجملة الشرطية','إيقاف البرنامج'],ok:1,exp:'else تُنفَّذ عندما لا يتحقق أي شرط سابق — لا if ولا أي elif.'},
+  {level:0,type:'drag',text:'رتِّبي الكلمات لتكوِّني جملة شرطية صحيحة:',code:null,items:['x > 0','if','print("موجب")'],answer:['if','x > 0','print("موجب")'],exp:'الترتيب الصحيح: if ثم الشرط ثم كتلة الكود.'},
+  {level:0,type:'mc',text:'كم عدد كتل else المسموح بها في جملة شرطية واحدة؟',code:null,opts:['غير محدود','اثنتان','واحدة فقط','لا يُسمح باستخدامها'],ok:2,exp:'لا يمكن أن تكون هناك إلا كتلة else واحدة في كل جملة شرطية.'},
+  {level:0,type:'mc',text:'ما الرمز الذي يُكتب في نهاية سطر if؟',code:null,opts:[';','{}',':','()'],ok:2,exp:'تنتهي أسطر if وelif وelse دائماً بنقطتين : في بايثون.'},
+
+  {level:1,type:'mc',text:'ما الناتج إذا كانت قيمة x = 10؟',code:`x = 10\nif x > 20:\n    print("كبير")\nelif x > 5:\n    print("متوسط")\nelse:\n    print("صغير")`,opts:['كبير','متوسط','صغير','خطأ في الكود'],ok:1,exp:'x=10 لا تحقق x>20، لكنها تحقق x>5، فتُطبع "متوسط".'},
+  {level:1,type:'drag',text:'رتِّبي الأسطر لتكوِّني جملة شرطية تفحص الدرجة وتطبع التقدير:',code:null,items:['print("مقبول")','elif grade >= 60:','if grade >= 90:','print("ممتاز")'],answer:['if grade >= 90:','print("ممتاز")','elif grade >= 60:','print("مقبول")'],exp:'نبدأ بـ if للشرط الأكثر صرامة، ثم elif للشرط التالي.'},
+  {level:1,type:'mc',text:'كم عدد الشروط التي يمكن فحصها بـ elif في جملة شرطية واحدة؟',code:null,opts:['شرط واحد فقط','شرطان','ثلاثة','عدد غير محدود'],ok:3,exp:'يمكن إضافة أي عدد من elif بعد if لفحص شروط متعددة.'},
+  {level:1,type:'mc',text:'ما الناتج من الكود إذا كانت temp = 36؟',code:`temp = 36\nif temp >= 38:\n    print("حمى")\nelif temp >= 36:\n    print("طبيعي")\nelse:\n    print("منخفض")`,opts:['حمى','طبيعي','منخفض','لا يطبع شيئاً'],ok:1,exp:'temp=36 لا تحقق >=38، لكنها تحقق >=36، فتُطبع "طبيعي".'},
+  {level:1,type:'mc',text:'ما الفرق بين elif و else؟',code:null,opts:['لا فرق بينهما','elif يفحص شرطاً محدداً أما else فلا تفحص شرطاً','else تأتي قبل elif دائماً','elif تُكتب بدون نقطتين'],ok:1,exp:'elif تتبعها جملة شرط، بينما else تُنفَّذ تلقائياً دون فحص أي شرط.'},
+
+  {level:2,type:'mc',text:'ما الناتج من هذا الكود؟',code:`a = 5\nb = 10\nif a > b:\n    print("أ أكبر")\nelif a == b:\n    print("متساويان")\nelif b - a < 10:\n    print("الفرق صغير")\nelse:\n    print("ب أكبر بكثير")`,opts:['أ أكبر','متساويان','الفرق صغير','ب أكبر بكثير'],ok:2,exp:'a=5 وb=10، الشرط الأول خاطئ، الثاني خاطئ (5≠10)، الثالث: 10-5=5 وهو < 10 فيتحقق.'},
+  {level:2,type:'drag',text:'رتِّبي هذه الأسطر لتكوِّني برنامج يصنِّف الطالب:',code:null,items:['elif score >= 50:','else:','if score >= 90:','print("ناجح")','print("راسب")','print("متفوق")'],answer:['if score >= 90:','print("متفوق")','elif score >= 50:','print("ناجح")','else:','print("راسب")'],exp:'نبدأ بأعلى درجة (90)، ثم الحد الأدنى للنجاح (50)، ثم else للرسوب.'},
+  {level:2,type:'mc',text:'ما الناتج إذا كانت day = "الخميس"؟',code:`day = "الخميس"\nif day == "السبت" or day == "الجمعة":\n    print("إجازة")\nelif day == "الخميس":\n    print("نصف يوم")\nelse:\n    print("يوم عمل")`,opts:['إجازة','نصف يوم','يوم عمل','خطأ في الكود'],ok:1,exp:'الشرط الأول خاطئ، لكن elif يتحقق إذ day == "الخميس".'},
+  {level:2,type:'mc',text:'ما الخطأ في هذا الكود؟',code:`x = 5\nif x > 0\n    print("موجب")\nelse:\n    print("سالب")`,opts:['لا يوجد خطأ','النسيان إلى وضع النقطتين : بعد if','استخدام else خطأ','الكود صحيح لكن الناتج خاطئ'],ok:1,exp:'سطر if لا ينتهي بنقطتين : وهو SyntaxError في بايثون.'},
+  {level:2,type:'mc',text:'ماذا يحدث إذا تحققت جملة if وكانت هناك elif بعدها؟',code:null,opts:['تُفحص elif أيضاً','تُتجاهل جميع elif وelse وتنتهي الجملة الشرطية','تُنفَّذ elif بالإضافة إلى if','يحدث خطأ في البرنامج'],ok:1,exp:'بمجرد تحقق if أو أي elif، تُتجاهل باقي الشروط وتنتهي الجملة الشرطية.'}
+];
+
+const labels=['أ','ب','ج','د'];
+let playerName='',playerClass='',curLevel=0,curQ=0,levelScore=0,totalScore=0;
+let timerStart=0,timerInterval=null,answered=false;
+
+document.getElementById('inName').oninput=checkReady;
+document.getElementById('inClass').oninput=checkReady;
+function checkReady(){
+  const ok=document.getElementById('inName').value.trim()&&document.getElementById('inClass').value.trim();
+  document.getElementById('startBtn').disabled=!ok;
+}
+
+function startGame(){
+  playerName=document.getElementById('inName').value.trim();
+  playerClass=document.getElementById('inClass').value.trim();
+  curLevel=0;curQ=0;levelScore=0;totalScore=0;
+  timerStart=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+  show('scQuiz');renderQ();
+}
+
+function updateTimer(){
+  const s=Math.floor((Date.now()-timerStart)/1000),m=Math.floor(s/60),sec=s%60;
+  document.getElementById('timerEl').textContent=`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function getQs(lvl){return ALL_QS.filter(q=>q.level===lvl);}
+
+function renderQ(){
+  answered=false;
+  const qs=getQs(curLevel),q=qs[curQ],lv=LEVELS[curLevel];
+  document.getElementById('progFill').style.width=`${(curQ/5)*100}%`;
+  document.getElementById('progFill').className='prog-fill '+lv.fillClass;
+  document.getElementById('qNumEl').textContent=`السؤال ${curQ+1} من 5`;
+  document.getElementById('scoreEl').textContent=`النقاط: ${levelScore}`;
+  const lh=document.getElementById('lvlHeader');
+  lh.style.background=lv.bg;lh.style.borderColor=lv.color+'55';
+  lh.innerHTML=`<span style="font-size:18px">${lv.icon}</span><span style="font-size:14px;font-weight:500;color:${lv.fg}">المستوى: ${lv.name}</span>`;
+  document.getElementById('qTypeBadge').innerHTML=q.type==='drag'?'<span class="qtype-badge badge-drag">سحب وإفلات</span>':'<span class="qtype-badge badge-mc">اختيار من متعدد</span>';
+  document.getElementById('qTextEl').textContent=q.text;
+  const ce=document.getElementById('qCodeEl');
+  if(q.code){ce.textContent=q.code;ce.classList.remove('hidden');}else ce.classList.add('hidden');
+  document.getElementById('fbEl').classList.add('hidden');
+  document.getElementById('nxtBtn').classList.add('hidden');
+  const body=document.getElementById('qBodyEl');body.innerHTML='';
+  q.type==='mc'?renderMC(q,body):renderDrag(q,body);
+}
+
+function renderMC(q,body){
+  const div=document.createElement('div');div.className='opts';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='obtn';
+    b.textContent=`${labels[i]}. ${o}`;b.onclick=()=>pickMC(i,q,div);div.appendChild(b);
+  });body.appendChild(div);
+}
+
+function pickMC(i,q,div){
+  if(answered)return;answered=true;
+  const btns=div.querySelectorAll('.obtn');btns.forEach(b=>b.disabled=true);
+  btns[q.ok].classList.add('correct');
+  const card=document.getElementById('qCardEl');
+  if(i===q.ok){levelScore++;totalScore++;btns[i].classList.add('correct');card.className='qcard flash-ok';playSound(true);}
+  else{btns[i].classList.add('wrong');card.className='qcard flash-no';playSound(false);}
+  setTimeout(()=>card.className='qcard',600);
+  showFb(i===q.ok,q.exp);updateUI();
+}
+
+function renderDrag(q,body){
+  const zl=document.createElement('p');zl.style.cssText='font-size:13px;color:var(--color-text-secondary);margin-bottom:6px';zl.textContent='رتِّبي العناصر هنا:';body.appendChild(zl);
+  const zone=document.createElement('div');zone.className='drag-zone';zone.id='dropZone';
+  zone.ondragover=e=>{e.preventDefault();zone.classList.add('over');};
+  zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{e.preventDefault();zone.classList.remove('over');const el=document.getElementById(e.dataTransfer.getData('text'));if(el){zone.appendChild(el);el.classList.add('placed');}};
+  body.appendChild(zone);
+  const pl=document.createElement('p');pl.style.cssText='font-size:13px;color:var(--color-text-secondary);margin-bottom:6px';pl.textContent='العناصر المتاحة:';body.appendChild(pl);
+  const pool=document.createElement('div');pool.className='drag-pool';
+  [...q.items].sort(()=>Math.random()-.5).forEach((item,i)=>{
+    const el=document.createElement('div');el.className='drag-item';el.textContent=item;el.dataset.val=item;el.id='di_'+i;el.draggable=true;
+    el.ondragstart=e=>e.dataTransfer.setData('text',el.id);pool.appendChild(el);
+  });body.appendChild(pool);
+  const cb=document.createElement('button');cb.className='drag-check-btn';cb.textContent='تحقق من الإجابة';cb.onclick=()=>checkDrag(q);body.appendChild(cb);
+}
+
+function checkDrag(q){
+  if(answered)return;answered=true;
+  const placed=Array.from(document.getElementById('dropZone').querySelectorAll('.drag-item')).map(x=>x.dataset.val);
+  const ok=JSON.stringify(placed)===JSON.stringify(q.answer);
+  const card=document.getElementById('qCardEl');
+  if(ok){levelScore++;totalScore++;card.className='qcard flash-ok';playSound(true);}
+  else{
+    card.className='qcard flash-no';playSound(false);
+    const ad=document.createElement('div');ad.style.cssText='font-size:12px;color:var(--color-text-secondary);margin-top:8px;font-family:var(--font-mono);direction:ltr;text-align:left';
+    ad.textContent='الترتيب الصحيح: '+q.answer.join(' → ');
+    document.getElementById('dropZone').after(ad);
+  }
+  setTimeout(()=>card.className='qcard',600);
+  showFb(ok,q.exp);updateUI();
+}
+
+function updateUI(){
+  document.getElementById('scoreEl').textContent=`النقاط: ${levelScore}`;
+  const nb=document.getElementById('nxtBtn');
+  nb.textContent=curQ<4?'السؤال التالي ←':'إنهاء المستوى';
+  nb.classList.remove('hidden');
+}
+
+function showFb(ok,exp){
+  const fb=document.getElementById('fbEl');fb.className='fb '+(ok?'ok':'no');
+  fb.textContent=(ok?'صحيح! ':'خطأ. ')+exp;fb.classList.remove('hidden');
+}
+
+function nextQ(){
+  curQ++;
+  if(curQ<5)renderQ();else showLevelSummary();
+}
+
+function showLevelSummary(){
+  show('scSummary');
+  const lv=LEVELS[curLevel];
+  document.getElementById('sumTitle').textContent=`${lv.icon} انتهى مستوى ${lv.name}!`;
+  document.getElementById('sumScore').textContent=levelScore;
+  let msg=levelScore===5?'ممتاز! حصلتِ على جميع النقاط.':levelScore>=3?'جيد جداً! أداء متميز.':'استمري في التدرب لتحسين نتيجتك!';
+  document.getElementById('sumMsg').textContent=msg;
+  const banner=document.getElementById('nextLvlBanner');
+  const sb=document.getElementById('sumBtn');
+  if(curLevel<2){
+    const next=LEVELS[curLevel+1];
+    banner.innerHTML=`<span style="font-size:14px;color:var(--color-text-secondary)">المستوى القادم: <strong style="color:${next.color}">${next.icon} ${next.name}</strong></span>`;
+    banner.classList.remove('hidden');
+    sb.textContent=`انتقلي للمستوى ${next.name} ${next.icon}`;
+  } else {
+    banner.classList.add('hidden');
+    sb.textContent='عرض النتيجة النهائية 🏁';
+  }
+}
+
+function nextLevel(){
+  if(curLevel<2){curLevel++;curQ=0;levelScore=0;show('scQuiz');renderQ();}
+  else showFinal();
+}
+
+function showFinal(){
+  clearInterval(timerInterval);
+  const el=Math.floor((Date.now()-timerStart)/1000),m=Math.floor(el/60),s=el%60;
+  show('scFinal');
+  document.getElementById('finalScore').textContent=totalScore;
+  document.getElementById('finalMsg').textContent=totalScore>=13?'أداء استثنائي! أنتِ خبيرة في الجمل الشرطية.':totalScore>=9?'نتيجة جيدة جداً! واصلي التعلم والتطور.':'لا بأس! راجعي الدرس وأعيدي المحاولة.';
+  document.getElementById('timeSpent').textContent=`الوقت المستغرق: ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} دقيقة`;
+  document.getElementById('certName').textContent=playerName;
+  document.getElementById('certDetail').innerHTML=`الصف: ${playerClass}<br>الدرجة: ${totalScore} / 15<br>الوقت: ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const badge=document.getElementById('certBadge');
+  if(totalScore>=9){badge.textContent='ناجحة';badge.className='cert-badge badge-pass';}
+  else{badge.textContent='تحتاج مراجعة';badge.className='cert-badge badge-fail';}
+}
+
+function printCert(){
+  const c=document.getElementById('certEl').innerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<html><head><title>شهادة مشاركة</title><style>body{font-family:Arial,sans-serif;direction:rtl;text-align:center;padding:40px;border:3px solid #534AB7;max-width:500px;margin:40px auto;border-radius:12px}p{color:#555;line-height:1.8}</style></head><body>${c}</body></html>`);
+  w.document.close();w.print();
+}
+
+function restart(){
+  clearInterval(timerInterval);curLevel=0;curQ=0;levelScore=0;totalScore=0;
+  document.getElementById('inName').value='';document.getElementById('inClass').value='';
+  document.getElementById('startBtn').disabled=true;show('scWelcome');
+}
+
+function show(id){['scWelcome','scQuiz','scSummary','scFinal'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+
+function playSound(ok){
+  try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);o.frequency.value=ok?880:220;o.type=ok?'sine':'sawtooth';
+  g.gain.setValueAtTime(.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(ok?.4:.3));
+  o.start();o.stop(ctx.currentTime+(ok?.4:.3));}catch(e){}
+}
+</script>
